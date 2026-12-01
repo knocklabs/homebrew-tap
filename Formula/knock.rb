@@ -4,8 +4,8 @@
 class Knock < Formula
   desc "Build and manage your notifications with Knock directly from the command-line"
   homepage "https://github.com/knocklabs/knock-cli"
-  url "https://github.com/knocklabs/knock-cli/releases/download/v1.6.3/knock-v1.6.3-0a53261-darwin-x64.tar.gz"
-  sha256 "c67217462c33cd2b7c88839fd4db1f16115248b01d00467035cfc99b3077572b"
+  url "https://github.com/knocklabs/knock-cli/releases/download/v1.6.4/knock-v1.6.4-4616c58-darwin-x64.tar.gz"
+  sha256 "67fcbba89b5002f111ccbce2c8d98a9b50993ba7144e8f67d92c680dd713d4da"
 
   def install
     inreplace "bin/knock", /^CLIENT_HOME=/, "export KNOCK_OCLIF_CLIENT_HOME=#{lib/"client"}\nCLIENT_HOME="
