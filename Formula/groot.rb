@@ -8,7 +8,7 @@ class Groot < Formula
   sha256 "8f2363e8b44eff02d5278a5f2a95673b7b842525f5cdf862217edadfafabf2f7"
 
   def install
-    inreplace "bin/groot", /^CLIENT_HOME=/, "export GROOT_OCLIF_CLIENT_HOME=#{lib}/client\nCLIENT_HOME="
+    inreplace "bin/groot", /^CLIENT_HOME=/, "export GROOT_OCLIF_CLIENT_HOME=#{lib/"client"}\nCLIENT_HOME="
     libexec.install Dir["*"]
     bin.install_symlink libexec/"bin/groot"
   end
