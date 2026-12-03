@@ -8,7 +8,7 @@ class KnockAT160 < Formula
   sha256 "a860d74e019b502dca2792b7b7cbc0356ca346cd8033218da3ad0a050d8c64b9"
 
   def install
-    inreplace "bin/knock", /^CLIENT_HOME=/, "export KNOCK_OCLIF_CLIENT_HOME=#{lib/"client"}\nCLIENT_HOME="
+    inreplace "bin/knock", /^CLIENT_HOME=/, "export KNOCK_OCLIF_CLIENT_HOME=#{lib}/client\nCLIENT_HOME="
     libexec.install Dir["*"]
     bin.install_symlink libexec/"bin/knock"
   end
