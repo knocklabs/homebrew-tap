@@ -30,7 +30,16 @@ jobs:
 
       - run: brew test-bot --only-setup
 
-      - run: brew test-bot --only-tap-syntax
+      # Homebrew/SimpleInterpolation flags #{lib/"client"} in every historical
+      # formula. `brew style` checks the whole tap, but editing those formulae
+      # makes test-bot re-fetch them, and two already-published checksums no
+      # longer match their artifacts. The formula this PR changes is still
+      # styled by --only-formulae.
+      - name: Check tap syntax
+        run: |
+          brew style knocklabs/tap --except-cops=Homebrew/SimpleInterpolation
+          brew readall --aliases --os=all --arch=all knocklabs/tap
+          brew audit --except=installed --tap=knocklabs/tap
 
       - run: brew test-bot --only-formulae
 
